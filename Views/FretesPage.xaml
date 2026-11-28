@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="SpeedTruck.Views.FretesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Fretes"
+    BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Gerenciamento de Fretes"
+                   FontSize="25"
+                   FontAttributes="Bold"
+                   TextColor="#101D32"/>
+
+            <Border BackgroundColor="White" Padding="15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Novo frete"
+                           FontSize="19"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="Cliente"/>
+
+                    <Picker x:Name="ClientePicker"
+                            Title="Selecione o cliente"
+                            ItemsSource="{Binding Clientes}"
+                            ItemDisplayBinding="{Binding Nome}"
+                            SelectedIndexChanged="Cliente_Changed"/>
+
+                    <Label Text="Veículo"/>
+
+                    <Picker x:Name="VeiculoPicker"
+                            Title="Selecione o veículo"
+                            ItemsSource="{Binding Veiculos}"
+                            ItemDisplayBinding="{Binding Placa}"
+                            SelectedIndexChanged="Veiculo_Changed"/>
+
+                    <Label Text="Origem"/>
+                    <Entry Placeholder="Cidade de origem"
+                           Text="{Binding Origem}"/>
+
+                    <Label Text="Destino"/>
+                    <Entry Placeholder="Cidade de destino"
+                           Text="{Binding Destino}"/>
+
+                    <Label Text="Descrição da carga"/>
+                    <Entry Placeholder="Ex: Caixas e mercadorias"
+                           Text="{Binding DescricaoCarga}"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Peso (kg)"/>
+                            <Entry Keyboard="Numeric"
+                                   Placeholder="Peso"
+                                   Text="{Binding Peso}"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Distância (km)"/>
+                            <Entry Keyboard="Numeric"
+                                   Placeholder="Distância"
+                                   Text="{Binding Distancia}"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Label Text="Valor (R$)"/>
+
+                    <Entry Placeholder="Valor do frete"
+                           Keyboard="Numeric"
+                           Text="{Binding Valor}"/>
+
+                    <Label Text="Modalidade"/>
+
+                    <HorizontalStackLayout Spacing="15">
+                        <RadioButton Content="Imediato"
+                                     GroupName="Modalidade"
+                                     IsChecked="True"
+                                     CheckedChanged="Imediato_Changed"/>
+
+                        <RadioButton Content="Agendado"
+                                     GroupName="Modalidade"
+                                     CheckedChanged="Agendado_Changed"/>
+                    </HorizontalStackLayout>
+
+                    <Label Text="Data do agendamento"/>
+
+                    <DatePicker Date="{Binding DataAgendamento}"/>
+
+                    <Label Text="Forma de pagamento"/>
+
+                    <Picker SelectedItem="{Binding FormaPagamento}">
+                        <Picker.Items>
+                            <x:String>PIX</x:String>
+                            <x:String>Cartão</x:String>
+                            <x:String>Faturamento</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Status do frete"/>
+
+                    <Picker SelectedItem="{Binding Status}">
+                        <Picker.Items>
+                            <x:String>Pendente</x:String>
+                            <x:String>Aguardando motorista</x:String>
+                            <x:String>Motorista atribuído</x:String>
+                            <x:String>Em coleta</x:String>
+                            <x:String>Em transporte</x:String>
+                            <x:String>Entregue</x:String>
+                            <x:String>Cancelado</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="8">
+
+                        <Button Text="SALVAR FRETE"
+                                Command="{Binding SalvarCommand}"
+                                BackgroundColor="#F59E0B"
+                                TextColor="#101D32"/>
+
+                        <Button Grid.Column="1"
+                                Text="LIMPAR"
+                                Command="{Binding LimparCommand}"
+                                BackgroundColor="#101D32"
+                                TextColor="White"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Fretes cadastrados"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#101D32"/>
+
+            <SearchBar Placeholder="Pesquisar fretes..."
+                       Text="{Binding Pesquisa}"
+                       TextChanged="Pesquisa_TextChanged"/>
+
+            <CollectionView ItemsSource="{Binding Fretes}"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum frete cadastrado."
+                           Padding="20"
+                           HorizontalOptions="Center"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Padding="12"
+                                Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label Text="{Binding DescricaoCarga}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#101D32"/>
+
+                                <Label Text="{Binding Origem,
+                                    StringFormat='Origem: {0}'}"/>
+
+                                <Label Text="{Binding Destino,
+                                    StringFormat='Destino: {0}'}"/>
+
+                                <Label Text="{Binding PesoKg,
+                                    StringFormat='Peso: {0:N2} kg'}"/>
+
+                                <Label Text="{Binding Valor,
+                                    StringFormat='Valor: R$ {0:N2}'}"
+                                       TextColor="#16A34A"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Status,
+                                    StringFormat='Status: {0}'}"/>
+
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="8">
+
+                                    <Button Text="EDITAR"
+                                            BackgroundColor="#101D32"
+                                            TextColor="White"
+                                            Clicked="Editar_Clicked"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Button Grid.Column="1"
+                                            Text="EXCLUIR"
+                                            BackgroundColor="#DC2626"
+                                            TextColor="White"
+                                            Clicked="Excluir_Clicked"
+                                            CommandParameter="{Binding .}"/>
+
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

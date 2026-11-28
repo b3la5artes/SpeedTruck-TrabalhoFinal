@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="SpeedTruck.Views.VeiculosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Frota"
+    BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Gestão da Frota"
+                   FontSize="25"
+                   FontAttributes="Bold"
+                   TextColor="#101D32"/>
+
+            <Border BackgroundColor="White" Padding="15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Cadastro de veículo"
+                           FontSize="19"
+                           FontAttributes="Bold"/>
+
+                    <Entry Placeholder="Placa"
+                           Text="{Binding Placa}"/>
+
+                    <Entry Placeholder="Modelo"
+                           Text="{Binding Modelo}"/>
+
+                    <Picker Title="Tipo de veículo"
+                            SelectedItem="{Binding Tipo}">
+                        <Picker.Items>
+                            <x:String>Van</x:String>
+                            <x:String>VUC</x:String>
+                            <x:String>Caminhão 3/4</x:String>
+                            <x:String>Toco</x:String>
+                            <x:String>Truck</x:String>
+                            <x:String>Carreta</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Entry Placeholder="Capacidade em kg"
+                           Keyboard="Numeric"
+                           Text="{Binding Capacidade}"/>
+
+                    <Entry Placeholder="RENAVAM"
+                           Text="{Binding Renavam}"/>
+
+                    <Label Text="Vencimento do documento"/>
+
+                    <DatePicker Date="{Binding Vencimento}"/>
+
+                    <HorizontalStackLayout>
+                        <CheckBox IsChecked="{Binding Ativo}"/>
+                        <Label Text="Veículo disponível"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="8">
+
+                        <Button Text="SALVAR"
+                                Command="{Binding SalvarCommand}"
+                                BackgroundColor="#F59E0B"
+                                TextColor="#101D32"/>
+
+                        <Button Grid.Column="1"
+                                Text="LIMPAR"
+                                Command="{Binding LimparCommand}"
+                                BackgroundColor="#101D32"
+                                TextColor="White"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Veículos cadastrados"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#101D32"/>
+
+            <SearchBar Placeholder="Pesquisar placa ou modelo"
+                       Text="{Binding Pesquisa}"
+                       TextChanged="Pesquisa_TextChanged"/>
+
+            <CollectionView ItemsSource="{Binding Veiculos}"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum veículo cadastrado."
+                           Padding="20"
+                           HorizontalOptions="Center"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Padding="12"
+                                Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label Text="{Binding Placa}"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="#101D32"/>
+
+                                <Label Text="{Binding Modelo}"/>
+
+                                <Label Text="{Binding Tipo}"/>
+
+                                <Label Text="{Binding CapacidadeKg,
+                                    StringFormat='Capacidade: {0:N0} kg'}"/>
+
+                                <Label Text="{Binding VencimentoDocumento,
+                                    StringFormat='Documento vence: {0:dd/MM/yyyy}'}"/>
+
+                                <Label Text="{Binding Ativo,
+                                    StringFormat='Disponível: {0}'}"/>
+
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="8">
+
+                                    <Button Text="EDITAR"
+                                            BackgroundColor="#101D32"
+                                            TextColor="White"
+                                            Clicked="Editar_Clicked"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Button Grid.Column="1"
+                                            Text="EXCLUIR"
+                                            BackgroundColor="#DC2626"
+                                            TextColor="White"
+                                            Clicked="Excluir_Clicked"
+                                            CommandParameter="{Binding .}"/>
+
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
