@@ -91,7 +91,7 @@ public partial class FretesViewModel : ObservableObject
     {
         if (ClienteId <= 0 || VeiculoId <= 0)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Selecione um cliente e um veículo.",
                 "OK");
@@ -102,7 +102,7 @@ public partial class FretesViewModel : ObservableObject
             string.IsNullOrWhiteSpace(Destino) ||
             string.IsNullOrWhiteSpace(DescricaoCarga))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Preencha origem, destino e carga.",
                 "OK");
@@ -113,7 +113,7 @@ public partial class FretesViewModel : ObservableObject
             !double.TryParse(Distancia, out double km) || km <= 0 ||
             !decimal.TryParse(Valor, out decimal preco) || preco <= 0)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Confira peso, distância e valor.",
                 "OK");
@@ -125,7 +125,7 @@ public partial class FretesViewModel : ObservableObject
 
         if (veiculo == null || kg > veiculo.CapacidadeKg)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "O peso excede a capacidade do veículo.",
                 "OK");
@@ -155,7 +155,7 @@ public partial class FretesViewModel : ObservableObject
         Limpar();
         await CarregarAsync();
 
-        await Shell.Current.DisplayAlert(
+        await Shell.Current.DisplayAlertAsync(
             "SpeedTruck",
             "Frete salvo com sucesso!",
             "OK");
@@ -182,7 +182,7 @@ public partial class FretesViewModel : ObservableObject
     [RelayCommand]
     public async Task ExcluirAsync(Frete frete)
     {
-        bool confirmar = await Shell.Current.DisplayAlert(
+        bool confirmar = await Shell.Current.DisplayAlertAsync(
             "Excluir frete",
             "Deseja realmente excluir este frete?",
             "Sim",

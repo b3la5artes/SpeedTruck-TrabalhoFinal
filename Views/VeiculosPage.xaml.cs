@@ -15,6 +15,12 @@ public partial class VeiculosPage : ContentPage
         BindingContext = vm;
     }
 
+    private void Marca_Changed(object? sender, EventArgs e)
+    {
+        if (sender is Picker picker)
+            _vm.SelecionarMarca(picker.SelectedItem as string);
+    }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
@@ -22,20 +28,20 @@ public partial class VeiculosPage : ContentPage
     }
 
     private async void Pesquisa_TextChanged(
-        object sender, TextChangedEventArgs e)
+        object? sender, TextChangedEventArgs e)
     {
         await _vm.PesquisarAsync();
     }
 
     private void Editar_Clicked(
-        object sender, EventArgs e)
+        object? sender, EventArgs e)
     {
         if ((sender as Button)?.CommandParameter is Veiculo veiculo)
             _vm.EditarCommand.Execute(veiculo);
     }
 
     private async void Excluir_Clicked(
-        object sender, EventArgs e)
+        object? sender, EventArgs e)
     {
         if ((sender as Button)?.CommandParameter is Veiculo veiculo)
             await _vm.ExcluirCommand.ExecuteAsync(veiculo);

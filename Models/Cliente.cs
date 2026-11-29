@@ -21,6 +21,8 @@ public class Cliente
 
     public string Endereco { get; set; } = "";
 
+    public string Cep { get; set; } = "";
+
     public bool PessoaJuridica { get; set; }
 
     public bool Ativo { get; set; } = true;

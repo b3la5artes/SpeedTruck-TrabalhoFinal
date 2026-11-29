@@ -1,5 +1,4 @@
-﻿
-using SpeedTruck.Views;
+﻿using SpeedTruck.Views;
 
 namespace SpeedTruck;
 
@@ -13,7 +12,7 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
 
-        var inicio = new FlyoutItem
+        Items.Add(new FlyoutItem
         {
             Title = "Início",
             Route = "inicio",
@@ -25,55 +24,48 @@ public partial class AppShell : Shell
                     Content = dashboard
                 }
             }
-        };
+        });
 
-        var abas = new TabBar
+        Items.Add(new FlyoutItem
         {
-            Route = "operacoes",
+            Title = "Clientes",
+            Route = "clientes",
             Items =
             {
-                new Tab
+                new ShellContent
                 {
                     Title = "Clientes",
-                    Icon = "people.png",
-                    Items =
-                    {
-                        new ShellContent
-                        {
-                            Content = clientes
-                        }
-                    }
-                },
-
-                new Tab
-                {
-                    Title = "Veículos",
-                    Icon = "truck.png",
-                    Items =
-                    {
-                        new ShellContent
-                        {
-                            Content = veiculos
-                        }
-                    }
-                },
-
-                new Tab
-                {
-                    Title = "Fretes",
-                    Icon = "freight.png",
-                    Items =
-                    {
-                        new ShellContent
-                        {
-                            Content = fretes
-                        }
-                    }
+                    Content = clientes
                 }
             }
-        };
+        });
 
-        Items.Add(inicio);
-        Items.Add(abas);
+        Items.Add(new FlyoutItem
+        {
+            Title = "Veículos",
+            Route = "veiculos",
+            Items =
+            {
+                new ShellContent
+                {
+                    Title = "Veículos",
+                    Content = veiculos
+                }
+            }
+        });
+
+        Items.Add(new FlyoutItem
+        {
+            Title = "Fretes",
+            Route = "fretes",
+            Items =
+            {
+                new ShellContent
+                {
+                    Title = "Fretes",
+                    Content = fretes
+                }
+            }
+        });
     }
 }

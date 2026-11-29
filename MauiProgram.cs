@@ -1,4 +1,8 @@
-﻿
+﻿git status
+git add .
+git status
+git commit -m "Corrige avisos e requisitos da aplicação"
+git push origin master
 using SpeedTruck.Data;
 using SpeedTruck.ViewModels;
 using SpeedTruck.Views;

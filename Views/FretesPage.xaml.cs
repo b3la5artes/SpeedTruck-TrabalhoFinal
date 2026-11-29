@@ -23,7 +23,7 @@ public partial class FretesPage : ContentPage
     }
 
     private void Cliente_Changed(
-        object sender, EventArgs e)
+        object? sender, EventArgs e)
     {
         if (ClientePicker.SelectedItem is Cliente cliente)
             _vm.ClienteId = cliente.Id;
@@ -32,7 +32,7 @@ public partial class FretesPage : ContentPage
     }
 
     private void Veiculo_Changed(
-        object sender, EventArgs e)
+        object? sender, EventArgs e)
     {
         if (VeiculoPicker.SelectedItem is Veiculo veiculo)
             _vm.VeiculoId = veiculo.Id;
@@ -41,13 +41,13 @@ public partial class FretesPage : ContentPage
     }
 
     private async void Pesquisa_TextChanged(
-        object sender, TextChangedEventArgs e)
+        object? sender, TextChangedEventArgs e)
     {
         await _vm.PesquisarAsync();
     }
 
     private void Editar_Clicked(
-        object sender, EventArgs e)
+        object? sender, EventArgs e)
     {
         if ((sender as Button)?.CommandParameter is Frete frete)
         {
@@ -62,21 +62,21 @@ public partial class FretesPage : ContentPage
     }
 
     private async void Excluir_Clicked(
-        object sender, EventArgs e)
+        object? sender, EventArgs e)
     {
         if ((sender as Button)?.CommandParameter is Frete frete)
             await _vm.ExcluirCommand.ExecuteAsync(frete);
     }
 
     private void Imediato_Changed(
-        object sender, CheckedChangedEventArgs e)
+        object? sender, CheckedChangedEventArgs e)
     {
         if (e.Value)
             _vm.Agendado = false;
     }
 
     private void Agendado_Changed(
-        object sender, CheckedChangedEventArgs e)
+        object? sender, CheckedChangedEventArgs e)
     {
         if (e.Value)
             _vm.Agendado = true;

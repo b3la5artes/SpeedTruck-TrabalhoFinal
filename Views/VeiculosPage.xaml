@@ -10,27 +10,44 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
 
-            <Label Text="Gestão da Frota"
-                   FontSize="25"
-                   FontAttributes="Bold"
-                   TextColor="#101D32"/>
+            <VerticalStackLayout Spacing="3">
+                <Label Text="FROTA • OPERAÇÃO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#D97706"/>
+                <Label Text="Gestão da frota"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#101D32"/>
+                <Label Text="Controle veículos, capacidade e documentação."
+                       TextColor="#64748B"/>
+            </VerticalStackLayout>
 
-            <Border BackgroundColor="White" Padding="15">
+            <Border BackgroundColor="White"
+                    Stroke="#FEF3C7"
+                    Padding="18">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15"/>
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="10">
 
-                    <Label Text="Cadastro de veículo"
+                    <Label Text="NOVO VEÍCULO"
                            FontSize="19"
-                           FontAttributes="Bold"/>
+                           FontAttributes="Bold"
+                           TextColor="#101D32"/>
 
                     <Entry Placeholder="Placa"
                            Text="{Binding Placa}"/>
 
-                    <Entry Placeholder="Modelo"
-                           Text="{Binding Modelo}"/>
+                    <Picker Title="Marca"
+                            ItemsSource="{Binding Marcas}"
+                            SelectedItem="{Binding Marca}"
+                            SelectedIndexChanged="Marca_Changed"/>
+
+                    <Picker Title="Modelo"
+                            ItemsSource="{Binding Modelos}"
+                            SelectedItem="{Binding Modelo}"/>
 
                     <Picker Title="Tipo de veículo"
                             SelectedItem="{Binding Tipo}">
@@ -81,9 +98,12 @@
             </Border>
 
             <Label Text="Veículos cadastrados"
-                   FontSize="20"
+                   FontSize="21"
                    FontAttributes="Bold"
                    TextColor="#101D32"/>
+
+            <Label Text="Acompanhe a disponibilidade da sua frota."
+                   TextColor="#64748B"/>
 
             <SearchBar Placeholder="Pesquisar placa ou modelo"
                        Text="{Binding Pesquisa}"
@@ -113,6 +133,8 @@
                                        FontSize="19"
                                        FontAttributes="Bold"
                                        TextColor="#101D32"/>
+
+                                <Label Text="{Binding Marca}"/>
 
                                 <Label Text="{Binding Modelo}"/>
 

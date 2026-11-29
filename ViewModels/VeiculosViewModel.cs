@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.Input;
 using SpeedTruck.Data;
 using SpeedTruck.Models;
 using System.Collections.ObjectModel;
-using System.Reflection;
 
 namespace SpeedTruck.ViewModels;
 
@@ -14,8 +13,25 @@ public partial class VeiculosViewModel : ObservableObject
 
     public ObservableCollection<Veiculo> Veiculos { get; } = new();
 
+    public ObservableCollection<string> Marcas { get; } = new()
+    {
+        "Chevrolet",
+        "Fiat",
+        "Ford",
+        "Iveco",
+        "Mercedes-Benz",
+        "Scania",
+        "Volkswagen",
+        "Volvo"
+    };
+
+    public ObservableCollection<string> Modelos { get; } = new();
+
     [ObservableProperty]
     private string placa = "";
+
+    [ObservableProperty]
+    private string marca = "";
 
     [ObservableProperty]
     private string modelo = "";
@@ -43,7 +59,34 @@ public partial class VeiculosViewModel : ObservableObject
     public VeiculosViewModel(DatabaseService db)
     {
         _db = db;
+        SelecionarMarca(Marcas[0]);
     }
+
+    public void SelecionarMarca(string? novaMarca)
+    {
+        Marca = novaMarca ?? "";
+        Modelos.Clear();
+
+        foreach (var modelo in ObterModelos(Marca))
+            Modelos.Add(modelo);
+
+        if (!Modelos.Contains(Modelo))
+            Modelo = "";
+    }
+
+    private static IEnumerable<string> ObterModelos(string marca)
+        => marca switch
+        {
+            "Chevrolet" => ["S10", "Montana", "Spin", "Master"] ,
+            "Fiat" => ["Ducato", "Strada", "Toro", "Fiorino"],
+            "Ford" => ["Transit", "Ranger", "Cargo"],
+            "Iveco" => ["Daily", "Tector", "Hi-Way"],
+            "Mercedes-Benz" => ["Sprinter", "Accelo", "Atego", "Actros"],
+            "Scania" => ["P 250", "G 370", "R 450"],
+            "Volkswagen" => ["Delivery", "Constellation", "Meteor"],
+            "Volvo" => ["VM", "FH", "FMX"],
+            _ => []
+        };
 
     [RelayCommand]
     public async Task CarregarAsync()
@@ -60,7 +103,7 @@ public partial class VeiculosViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(Placa) ||
             string.IsNullOrWhiteSpace(Modelo))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Informe placa e modelo.",
                 "OK");
@@ -69,7 +112,7 @@ public partial class VeiculosViewModel : ObservableObject
 
         if (!double.TryParse(Capacidade, out double kg) || kg <= 0)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Informe uma capacidade válida.",
                 "OK");
@@ -78,7 +121,7 @@ public partial class VeiculosViewModel : ObservableObject
 
         if (Vencimento.Date < DateTime.Today)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "O vencimento não pode estar no passado.",
                 "OK");
@@ -89,6 +132,7 @@ public partial class VeiculosViewModel : ObservableObject
         {
             Id = idEdicao,
             Placa = Placa.Trim().ToUpperInvariant(),
+            Marca = Marca,
             Modelo = Modelo.Trim(),
             Tipo = Tipo,
             CapacidadeKg = kg,
@@ -103,14 +147,14 @@ public partial class VeiculosViewModel : ObservableObject
             Limpar();
             await CarregarAsync();
 
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "SpeedTruck",
                 "Veículo salvo com sucesso!",
                 "OK");
         }
         catch (SQLite.SQLiteException)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Erro",
                 "Esta placa já está cadastrada.",
                 "OK");
@@ -122,6 +166,7 @@ public partial class VeiculosViewModel : ObservableObject
     {
         idEdicao = veiculo.Id;
         Placa = veiculo.Placa;
+        SelecionarMarca(veiculo.Marca);
         Modelo = veiculo.Modelo;
         Tipo = veiculo.Tipo;
         Capacidade = veiculo.CapacidadeKg.ToString();
@@ -133,7 +178,7 @@ public partial class VeiculosViewModel : ObservableObject
     [RelayCommand]
     public async Task ExcluirAsync(Veiculo veiculo)
     {
-        bool confirmar = await Shell.Current.DisplayAlert(
+        bool confirmar = await Shell.Current.DisplayAlertAsync(
             "Excluir veículo",
             $"Deseja excluir o veículo {veiculo.Placa}?",
             "Sim",
@@ -163,6 +208,7 @@ public partial class VeiculosViewModel : ObservableObject
     {
         idEdicao = 0;
         Placa = "";
+        SelecionarMarca(Marcas[0]);
         Modelo = "";
         Tipo = "Van";
         Capacidade = "";

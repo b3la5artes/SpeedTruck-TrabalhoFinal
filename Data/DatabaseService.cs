@@ -27,6 +27,28 @@ public class DatabaseService
         await _db.CreateTableAsync<Cliente>();
         await _db.CreateTableAsync<Veiculo>();
         await _db.CreateTableAsync<Frete>();
+
+        try
+        {
+            await _db.ExecuteAsync(
+                "ALTER TABLE Veiculos ADD COLUMN Marca TEXT NOT NULL DEFAULT ''");
+        }
+        catch (SQLiteException ex) when (
+            ex.Message.Contains("duplicate column name", StringComparison.OrdinalIgnoreCase))
+        {
+            // A coluna já existe em bancos criados após esta atualização.
+        }
+
+        try
+        {
+            await _db.ExecuteAsync(
+                "ALTER TABLE Clientes ADD COLUMN Cep TEXT NOT NULL DEFAULT ''");
+        }
+        catch (SQLiteException ex) when (
+            ex.Message.Contains("duplicate column name", StringComparison.OrdinalIgnoreCase))
+        {
+            // A coluna já existe em bancos criados após esta atualização.
+        }
     }
 
     // CLIENTES

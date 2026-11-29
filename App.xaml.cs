@@ -1,15 +1,24 @@
-﻿
-using SpeedTruck.Data;
+﻿using SpeedTruck.Data;
 
 namespace SpeedTruck;
 
 public partial class App : Application
 {
+    private readonly DatabaseService _database;
+    private readonly AppShell _shell;
+
     public App(DatabaseService database, AppShell shell)
     {
         InitializeComponent();
 
-        MainPage = new ContentPage
+        _database = database;
+        _shell = shell;
+    }
+
+    protected override Window CreateWindow(
+        IActivationState? activationState)
+    {
+        var loadingPage = new ContentPage
         {
             BackgroundColor = Color.FromArgb("#101D32"),
             Content = new ActivityIndicator
@@ -21,21 +30,23 @@ public partial class App : Application
             }
         };
 
-        InicializarAsync(database, shell);
+        var window = new Window(loadingPage);
+
+        _ = InicializarAsync(window);
+
+        return window;
     }
 
-    private async void InicializarAsync(
-        DatabaseService database,
-        AppShell shell)
+    private async Task InicializarAsync(Window window)
     {
         try
         {
-            await database.InicializarAsync();
-            MainPage = shell;
+            await _database.InicializarAsync();
+            window.Page = _shell;
         }
         catch (Exception ex)
         {
-            MainPage = new ContentPage
+            window.Page = new ContentPage
             {
                 Content = new Label
                 {

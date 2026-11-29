@@ -10,21 +10,32 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
 
-            <Label Text="Gerenciamento de Fretes"
-                   FontSize="25"
-                   FontAttributes="Bold"
-                   TextColor="#101D32"/>
+            <VerticalStackLayout Spacing="3">
+                <Label Text="FRETES • OPERAÇÃO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#4F46E5"/>
+                <Label Text="Gerenciamento de fretes"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#101D32"/>
+                <Label Text="Organize cargas, rotas, valores e entregas."
+                       TextColor="#64748B"/>
+            </VerticalStackLayout>
 
-            <Border BackgroundColor="White" Padding="15">
+            <Border BackgroundColor="White"
+                    Stroke="#E0E7FF"
+                    Padding="18">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15"/>
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="10">
 
-                    <Label Text="Novo frete"
+                    <Label Text="NOVO FRETE"
                            FontSize="19"
-                           FontAttributes="Bold"/>
+                           FontAttributes="Bold"
+                           TextColor="#101D32"/>
 
                     <Label Text="Cliente"/>
 
@@ -82,14 +93,20 @@
                     <Label Text="Modalidade"/>
 
                     <HorizontalStackLayout Spacing="15">
-                        <RadioButton Content="Imediato"
+                        <RadioButton Content=""
                                      GroupName="Modalidade"
                                      IsChecked="True"
                                      CheckedChanged="Imediato_Changed"/>
+                        <Label Text="Imediato"
+                               TextColor="#101D32"
+                               VerticalOptions="Center"/>
 
-                        <RadioButton Content="Agendado"
+                        <RadioButton Content=""
                                      GroupName="Modalidade"
                                      CheckedChanged="Agendado_Changed"/>
+                        <Label Text="Agendado"
+                               TextColor="#101D32"
+                               VerticalOptions="Center"/>
                     </HorizontalStackLayout>
 
                     <Label Text="Data do agendamento"/>
@@ -140,9 +157,12 @@
             </Border>
 
             <Label Text="Fretes cadastrados"
-                   FontSize="20"
+                   FontSize="21"
                    FontAttributes="Bold"
                    TextColor="#101D32"/>
+
+            <Label Text="Acompanhe as cargas e o andamento das entregas."
+                   TextColor="#64748B"/>
 
             <SearchBar Placeholder="Pesquisar fretes..."
                        Text="{Binding Pesquisa}"

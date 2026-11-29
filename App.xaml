@@ -10,6 +10,57 @@
                 <ResourceDictionary
                     Source="Resources/Styles/Colors.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="#101D32"/>
+                <Setter Property="PlaceholderColor" Value="#64748B"/>
+                <Setter Property="BackgroundColor" Value="#E2E8F0"/>
+                <Setter Property="HeightRequest" Value="48"/>
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="#101D32"/>
+                <Setter Property="TitleColor" Value="#64748B"/>
+                <Setter Property="BackgroundColor" Value="#E2E8F0"/>
+                <Setter Property="HeightRequest" Value="48"/>
+            </Style>
+
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="#101D32"/>
+                <Setter Property="BackgroundColor" Value="#E2E8F0"/>
+                <Setter Property="HeightRequest" Value="48"/>
+            </Style>
+
+            <Style TargetType="SearchBar">
+                <Setter Property="TextColor" Value="#101D32"/>
+                <Setter Property="PlaceholderColor" Value="#64748B"/>
+                <Setter Property="BackgroundColor" Value="#E2E8F0"/>
+                <Setter Property="HeightRequest" Value="48"/>
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#101D32"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="HeightRequest" Value="46"/>
+                <Setter Property="Padding" Value="16,0"/>
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="#172033"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <Style TargetType="Border">
+                <Setter Property="Stroke" Value="#E2E8F0"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+            </Style>
+
+            <Style TargetType="CheckBox">
+                <Setter Property="Color" Value="#F59E0B"/>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 

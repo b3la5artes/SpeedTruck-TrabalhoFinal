@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using SpeedTruck.Data;
 using SpeedTruck.Models;
 using System.Collections.ObjectModel;
+using System.Text.Json;
 
 namespace SpeedTruck.ViewModels;
 
@@ -29,7 +30,13 @@ public partial class ClientesViewModel : ObservableObject
     private string endereco = "";
 
     [ObservableProperty]
+    private string cep = "";
+
+    [ObservableProperty]
     private bool pessoaJuridica;
+
+    [ObservableProperty]
+    private bool pessoaFisica;
 
     [ObservableProperty]
     private bool ativo = true;
@@ -59,16 +66,18 @@ public partial class ClientesViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(Nome) ||
             string.IsNullOrWhiteSpace(Documento))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Nome e CPF/CNPJ são obrigatórios.",
                 "OK");
             return;
         }
 
-        if (Documento.Trim().Length < 11)
+        string documento = ApenasDigitos(Documento);
+
+        if (!DocumentoValido(documento))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Validação",
                 "Informe um CPF ou CNPJ válido.",
                 "OK");
@@ -79,10 +88,11 @@ public partial class ClientesViewModel : ObservableObject
         {
             Id = idEdicao,
             Nome = Nome.Trim(),
-            Documento = Documento.Trim(),
-            Telefone = Telefone.Trim(),
+            Documento = documento,
+            Telefone = ApenasDigitos(Telefone),
             Email = Email.Trim(),
             Endereco = Endereco.Trim(),
+            Cep = ApenasDigitos(Cep),
             PessoaJuridica = PessoaJuridica,
             Ativo = Ativo
         };
@@ -93,14 +103,14 @@ public partial class ClientesViewModel : ObservableObject
             Limpar();
             await CarregarAsync();
 
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "SpeedTruck",
                 "Cliente salvo com sucesso!",
                 "OK");
         }
         catch (SQLite.SQLiteException)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Erro",
                 "Este CPF/CNPJ já está cadastrado.",
                 "OK");
@@ -116,6 +126,7 @@ public partial class ClientesViewModel : ObservableObject
         Telefone = cliente.Telefone;
         Email = cliente.Email;
         Endereco = cliente.Endereco;
+        Cep = cliente.Cep;
         PessoaJuridica = cliente.PessoaJuridica;
         Ativo = cliente.Ativo;
     }
@@ -123,7 +134,7 @@ public partial class ClientesViewModel : ObservableObject
     [RelayCommand]
     public async Task ExcluirAsync(Cliente cliente)
     {
-        bool confirmar = await Shell.Current.DisplayAlert(
+        bool confirmar = await Shell.Current.DisplayAlertAsync(
             "Excluir cliente",
             $"Deseja excluir {cliente.Nome}?",
             "Sim",
@@ -157,7 +168,99 @@ public partial class ClientesViewModel : ObservableObject
         Telefone = "";
         Email = "";
         Endereco = "";
+        Cep = "";
         PessoaJuridica = false;
+        PessoaFisica = false;
         Ativo = true;
+    }
+
+    public async Task BuscarCepAsync()
+    {
+        string cepNumerico = ApenasDigitos(Cep);
+
+        if (cepNumerico.Length != 8)
+            return;
+
+        try
+        {
+            using var http = new HttpClient();
+            string json = await http.GetStringAsync(
+                $"https://viacep.com.br/ws/{cepNumerico}/json/");
+
+            using JsonDocument documento = JsonDocument.Parse(json);
+
+            if (documento.RootElement.TryGetProperty("erro", out _))
+                return;
+
+            string logradouro = TextoJson(documento, "logradouro");
+            string bairro = TextoJson(documento, "bairro");
+            string cidade = TextoJson(documento, "localidade");
+            string estado = TextoJson(documento, "uf");
+
+            Endereco = string.Join(", ", new[]
+            {
+                logradouro,
+                bairro,
+                cidade,
+                estado
+            }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        }
+        catch (HttpRequestException)
+        {
+            // O endereço pode ser digitado manualmente se o serviço estiver indisponível.
+        }
+        catch (JsonException)
+        {
+            // Ignora respostas inválidas do serviço.
+        }
+    }
+
+    private static string TextoJson(JsonDocument documento, string propriedade)
+        => documento.RootElement.TryGetProperty(propriedade, out JsonElement valor)
+            ? valor.GetString() ?? ""
+            : "";
+
+    private static string ApenasDigitos(string valor)
+        => new(valor.Where(char.IsDigit).ToArray());
+
+    private static bool DocumentoValido(string documento)
+    {
+        if (documento.Length is not (11 or 14) ||
+            documento.Distinct().Count() == 1)
+            return false;
+
+        return documento.Length == 11
+            ? ValidarCpf(documento)
+            : ValidarCnpj(documento);
+    }
+
+    private static bool ValidarCpf(string cpf)
+    {
+        int primeiro = CalcularDigito(cpf[..9], 10);
+        int segundo = CalcularDigito(cpf[..10], 11);
+        return cpf[9] - '0' == primeiro && cpf[10] - '0' == segundo;
+    }
+
+    private static bool ValidarCnpj(string cnpj)
+    {
+        int primeiro = CalcularDigito(cnpj[..12], 5);
+        int segundo = CalcularDigito(cnpj[..13], 6);
+        return cnpj[12] - '0' == primeiro && cnpj[13] - '0' == segundo;
+    }
+
+    private static int CalcularDigito(string valor, int pesoInicial)
+    {
+        int soma = 0;
+        int peso = pesoInicial;
+
+        foreach (char caractere in valor)
+        {
+            soma += (caractere - '0') * peso--;
+            if (peso == 1)
+                peso = 9;
+        }
+
+        int resto = soma % 11;
+        return resto < 2 ? 0 : 11 - resto;
     }
 }

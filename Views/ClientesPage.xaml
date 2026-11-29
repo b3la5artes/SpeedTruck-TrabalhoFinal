@@ -10,50 +10,77 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
 
-            <Label Text="Clientes"
-                   FontSize="25"
-                   FontAttributes="Bold"
-                   TextColor="#101D32"/>
+            <VerticalStackLayout Spacing="3">
+                <Label Text="CLIENTES • OPERAÇÃO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#2563EB"/>
+                <Label Text="Gestão de clientes"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#101D32"/>
+                <Label Text="Cadastre e consulte os clientes da sua operação."
+                       TextColor="#64748B"/>
+            </VerticalStackLayout>
 
-            <Border BackgroundColor="White" Padding="15">
+            <Border BackgroundColor="White"
+                    Stroke="#DBEAFE"
+                    Padding="18">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15"/>
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="9">
 
-                    <Label Text="Cadastro de cliente"
+                    <Label Text="NOVO CLIENTE"
                            FontSize="19"
-                           FontAttributes="Bold"/>
+                           FontAttributes="Bold"
+                           TextColor="#101D32"/>
 
                     <Entry Placeholder="Nome ou razão social"
                            Text="{Binding Nome}"/>
 
                     <Entry Placeholder="CPF ou CNPJ"
+                           MaxLength="18"
                            Keyboard="Numeric"
+                           TextChanged="Documento_TextChanged"
                            Text="{Binding Documento}"/>
 
                     <Label Text="Tipo de cliente"/>
 
                     <HorizontalStackLayout Spacing="15">
-                        <RadioButton Content="Pessoa Física"
+                        <RadioButton Content=""
                                      GroupName="Pessoa"
                                      IsChecked="{Binding PessoaFisica}"
                                      CheckedChanged="PessoaFisica_Changed"/>
+                        <Label Text="Pessoa Física"
+                               TextColor="#101D32"
+                               VerticalOptions="Center"/>
 
-                        <RadioButton Content="Pessoa Jurídica"
+                        <RadioButton Content=""
                                      GroupName="Pessoa"
                                      IsChecked="{Binding PessoaJuridica}"
                                      CheckedChanged="PessoaJuridica_Changed"/>
+                        <Label Text="Pessoa Jurídica"
+                               TextColor="#101D32"
+                               VerticalOptions="Center"/>
                     </HorizontalStackLayout>
 
                     <Entry Placeholder="Telefone"
+                           MaxLength="15"
                            Keyboard="Telephone"
+                           TextChanged="Telefone_TextChanged"
                            Text="{Binding Telefone}"/>
 
                     <Entry Placeholder="E-mail"
                            Keyboard="Email"
                            Text="{Binding Email}"/>
+
+                    <Entry Placeholder="CEP"
+                           MaxLength="9"
+                           Keyboard="Numeric"
+                           TextChanged="Cep_TextChanged"
+                           Text="{Binding Cep}"/>
 
                     <Entry Placeholder="Endereço"
                            Text="{Binding Endereco}"/>
@@ -84,9 +111,12 @@
             </Border>
 
             <Label Text="Clientes cadastrados"
-                   FontSize="20"
+                   FontSize="21"
                    FontAttributes="Bold"
                    TextColor="#101D32"/>
+
+            <Label Text="Consulte os dados e gerencie os registros abaixo."
+                   TextColor="#64748B"/>
 
             <SearchBar Placeholder="Pesquisar cliente..."
                        Text="{Binding Pesquisa}"
